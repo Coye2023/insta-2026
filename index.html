@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인스타그램 연말결산 made by 코예커플</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(135deg, #fff5f8 0%, #f5f3ff 50%, #f0f9ff 100%);
+      min-height: 100vh;
+    }
+    .insta-gradient {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    .insta-text {
+      background: linear-gradient(45deg, #e6683c, #dc2743, #bc1888);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <main class="max-w-3xl mx-auto px-4 py-10 sm:py-14 space-y-8">
+    <!-- 헤더 -->
+    <header class="text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-pink-100 text-xs font-semibold text-pink-600 shadow-sm">
+        <span>✨ 2026 베스트나인 프롬프트 복사소</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        <span class="insta-text">인스타그램 연말결산</span>
+        <span class="block sm:inline text-xs sm:text-sm font-medium text-slate-400 sm:ml-2 mt-1 sm:mt-0">made by 코예커플</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+        아이디만 입력하면 내 계정과 최애 아티스트의 2026 베스트나인 프롬프트가 자동으로 완성됩니다. 버튼 한 번으로 복사해 메타 뮤즈(Muse)에 붙여넣기만 하세요.
+      </p>
+    </header>
+
+    <!-- 실시간 아이디 입력 바 -->
+    <section class="bg-white/90 backdrop-blur rounded-2xl p-5 shadow-sm border border-pink-100/80 sticky top-3 z-20">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="myIdInput" class="block text-xs font-semibold text-slate-500 mb-1">내 인스타그램 아이디 (@ 제외)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-medium">@</span>
+            <input id="myIdInput" type="text" placeholder="인스타아이디"
+              class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm bg-slate-50 focus:bg-white transition" />
+          </div>
+        </div>
+        <div>
+          <label for="artistIdInput" class="block text-xs font-semibold text-slate-500 mb-1">최애·아티스트 아이디 (@ 제외)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-medium">@</span>
+            <input id="artistIdInput" type="text" placeholder="아티스트아이디"
+              class="w-full pl-7 pr-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-400 text-sm bg-slate-50 focus:bg-white transition" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 본인 계정 프롬프트 -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-pink-100 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="inline-block text-[11px] font-bold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-md mb-1">본인 계정 전용</span>
+          <h2 class="text-lg font-bold text-slate-900">1. [본인 계정] 4종 수치 베스트나인 프롬프트</h2>
+          <p class="text-xs text-slate-500 mt-0.5">위에서 내 아이디를 입력하면 자동으로 바뀝니다.</p>
+        </div>
+        <button onclick="copyPrompt('prompt1', '본인 계정 프롬프트가 복사되었어요!')"
+          class="shrink-0 insta-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm hover:opacity-90 active:scale-95 transition">
+          복사하기
+        </button>
+      </div>
+      <pre id="prompt1" class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+    </section>
+
+    <!-- 2. 최애·아티스트 계정 3단계 프롬프트 -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-6">
+      <div>
+        <span class="inline-block text-[11px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md mb-1">타인·아티스트 공개 계정</span>
+        <h2 class="text-lg font-bold text-slate-900">2. [최애·아티스트 계정] 3단계 실전 프롬프트</h2>
+        <p class="text-xs text-slate-500 mt-0.5">순서대로 복사해서 뮤즈에 보내면 깔끔한 연말결산 이미지가 완성됩니다.</p>
+        <div class="mt-3 p-3 rounded-xl bg-purple-50 border border-purple-100 text-xs sm:text-sm text-purple-900 font-medium">
+          ※ 최애·아티스트 등 다른 사람의 공개 계정은 <strong>좋아요 수만 환산되어 표시</strong>됩니다. (조회수·공유·저장 등 비공개 지표 제외)
+        </div>
+      </div>
+
+      <!-- 1단계 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-purple-700">1단계 · 2026년 전체 게시물 1~9위 뽑기</span>
+          <button onclick="copyPrompt('prompt2', '1단계 프롬프트가 복사되었어요!')"
+            class="bg-purple-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg hover:bg-purple-700 active:scale-95 transition">
+            복사하기
+          </button>
+        </div>
+        <pre id="prompt2" class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+      </div>
+
+      <!-- 2단계 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-purple-700">2단계 · 막히지 않고 고화질 사진 9장 모아서 만들기</span>
+          <button onclick="copyPrompt('prompt3', '2단계 프롬프트가 복사되었어요!')"
+            class="bg-purple-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg hover:bg-purple-700 active:scale-95 transition">
+            복사하기
+          </button>
+        </div>
+        <pre id="prompt3" class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+      </div>
+
+      <!-- 3단계 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-purple-700">3단계 · 사진이 비어 있는 칸이 나올 때</span>
+          <button onclick="copyPrompt('prompt4', '3단계 프롬프트가 복사되었어요!')"
+            class="bg-purple-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg hover:bg-purple-700 active:scale-95 transition">
+            복사하기
+          </button>
+        </div>
+        <pre id="prompt4" class="bg-slate-900 text-slate-100 text-xs sm:text-sm p-4 rounded-xl whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+      </div>
+    </section>
+
+    <!-- 3. 시행착오 팁 -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
+      <h2 class="text-lg font-bold text-slate-900">3. 직접 만들며 겪은 솔직 팁</h2>
+      <div class="grid gap-3 text-sm text-slate-700">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-100">
+          <strong class="text-amber-900 block mb-0.5">숫자가 기존 글씨와 겹쳐 보일 때</strong>
+          사진 아래쪽이 밝거나 글씨가 진하면 하단 바 불투명도를 75~85%로 진하게 해달라고 요청하세요.
+        </div>
+        <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-100">
+          <strong class="text-sky-900 block mb-0.5">최근 게시물만 집계되는 실수</strong>
+          반드시 2026년 1월~12월 전체 게시물을 확인하라고 기간을 꼭 적어주어야 진짜 연말결산이 됩니다.
+        </div>
+        <div class="p-3.5 rounded-xl bg-pink-50 border border-pink-100">
+          <strong class="text-pink-900 block mb-0.5">중간에 사진이 빠진 칸이 생길 때</strong>
+          삭제되었거나 열리지 않는 게시물이 있다면 10위 게시물로 대신 채워달라고 한 줄만 더 보내면 해결됩니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 추천인 코드 입력 방법 & 이미지 -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-100">
+        <div>
+          <p class="text-xs font-semibold text-pink-600">메타 뮤즈(Muse) 추천인 코드</p>
+          <p class="text-lg font-extrabold tracking-widest text-slate-900 mt-0.5">SKCDWR</p>
+        </div>
+        <button onclick="copyText('SKCDWR', '추천인 코드 SKCDWR이 복사되었어요!')"
+          class="bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-slate-800 active:scale-95 transition">
+          코드 복사하기
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900">뮤즈 추천인 코드 넣는 방법</h3>
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">① 왼쪽 아래 톱니바퀴 [설정]</span>
+          <span class="text-slate-400">→</span>
+          <span class="px-2.5 py-1 rounded-lg bg-yellow-100 border border-yellow-200 text-yellow-900">② [추천 코드 사용]</span>
+          <span class="text-slate-400">→</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">③ SKCDWR 입력 후 [확인]</span>
+        </div>
+
+        <!-- 네이버 블로그 이미지 3장 연결 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <img referrerpolicy="no-referrer"
+              src="https://postfiles.pstatic.net/MjAyNjEyMTRfMTkx/MDAxNzk3MjIxODY3NDkw.EYsBSOr0Skn8K3E6uUg4dp9bTqYUSIlWTYp2tfleZDIg.NdT0lCqxFkOrkANJmZlkUNe-vFGg7vUu97eyjPy_SsIg.JPEG/SE-22290be5-ad69-4846-b71a-df9af5df5423.jpg?type=w466"
+              alt="1단계 설정 아이콘 클릭"
+              class="w-full h-auto object-contain" />
+          </div>
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <img referrerpolicy="no-referrer"
+              src="https://postfiles.pstatic.net/MjAyNjEyMTRfMTIy/MDAxNzk3MjIxODY4NzEw.od0H10ZUR1nWyZzUJR7ZFLmWTvqOSQRTi3XGF-2zQ4Mg.Egaf7BMy6nT6BNYvgczFK_iYTW8wOFkwBU7njh2AEYQg.JPEG/SE-ba2a2f31-1512-4e06-b1a6-482d7c79f0b4.jpg?type=w466"
+              alt="2단계 추천 코드 사용 클릭"
+              class="w-full h-auto object-contain" />
+          </div>
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <img referrerpolicy="no-referrer"
+              src="https://postfiles.pstatic.net/MjAyNjEyMTRfMTI0/MDAxNzk3MjIxODcwMDEz.pqaCRJR5wa8gFZELlQ00Xksf1HkiErl6pbDUvVSmEhIg.4LHjlwjqWoaGxAidOkkKq8a8obg2EuPy78d-zyF-J4sg.JPEG/SE-3d304e12-2c6c-477c-9f4e-19274f887bb6.jpg?type=w466"
+              alt="3단계 SKCDWR 코드 입력"
+              class="w-full h-auto object-contain" />
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <h3 class="text-base font-bold text-slate-900">자주 묻는 질문 (FAQ)</h3>
+        <details class="group border border-slate-200 rounded-xl p-3.5">
+          <summary class="font-semibold text-sm text-slate-800 cursor-pointer list-none flex justify-between items-center">
+            Q1. 내 계정이 아닌데도 조회수·저장·공유가 다 나오나요?
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">아니요. 다른 사람이나 연예인 계정은 비공개 지표가 제외되고 좋아요 수만 깔끔하게 표시됩니다.</p>
+        </details>
+        <details class="group border border-slate-200 rounded-xl p-3.5">
+          <summary class="font-semibold text-sm text-slate-800 cursor-pointer list-none flex justify-between items-center">
+            Q2. 비슷한 릴스나 중복 영상도 걸러지나요?
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">네. 본인 계정 프롬프트의 2번 중복 제거 조건이 들어가 있어 같은 영상은 하나만 선별됩니다.</p>
+        </details>
+        <details class="group border border-slate-200 rounded-xl p-3.5">
+          <summary class="font-semibold text-sm text-slate-800 cursor-pointer list-none flex justify-between items-center">
+            Q3. 그냥 올해 베스트나인 만들어달라고 해도 되나요?
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">그렇게만 시키면 최근 게시물 몇 개만 확인하는 경우가 많습니다. 2026년 1월~12월 전체라고 꼭 적어주세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 하단 네이버 블로그 직접 이동 섹션 -->
+    <section class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 sm:p-8 shadow-sm border border-green-200 text-center space-y-4">
+      <span class="inline-block text-xs font-bold text-green-700 bg-white px-3 py-1 rounded-full border border-green-200">
+        추천 콘텐츠
+      </span>
+      <div class="space-y-1.5">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+          도움이 되셨다면 블로그에 공감과 댓글을 남겨주세요!
+        </h2>
+        <p class="text-sm text-slate-600">
+          좋아요와 응원 댓글은 네이버 블로그 원문에서 바로 남길 수 있습니다.
+        </p>
+      </div>
+      <a href="https://blog.naver.com/aiwositai/224532716750" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-green-600 text-white font-bold text-sm sm:text-base shadow-md hover:bg-green-700 active:scale-95 transition">
+        <span>❤️ 블로그에서 공감·댓글 남기러 가기</span>
+        <span>→</span>
+      </a>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 pb-6">
+      인스타그램 연말결산 · made by 코예커플
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">복사되었습니다!</div>
+
+  <script>
+    const myIdInput = document.getElementById('myIdInput');
+    const artistIdInput = document.getElementById('artistIdInput');
+
+    function updatePrompts() {
+      const myId = myIdInput.value.trim().replace(/^@/, '') || '인스타아이디';
+      const artistId = artistIdInput.value.trim().replace(/^@/, '') || '아티스트아이디';
+
+      document.getElementById('prompt1').textContent =
+`인스타그램 @${myId} 의 2026년 게시물 중 조회수 상위 9개를 골라 베스트나인을 만들어줘.
+
+1. 각 게시물 커버 이미지를 3x3 격자로 배치해줘. 순서는 조회수 높은 순으로 왼쪽 위부터.
+2. 같은 영상의 다른 버전이 중복되면 하나만 넣어줘.
+3. 각 칸 아래에 검은 반투명 바(불투명도 80% 이상)를 깔고, 재생 아이콘+조회수, 하트+좋아요, 종이비행기+공유, 북마크+저장 수치를 작게 넣어줘.
+4. 수치는 25.6만, 1.1k처럼 줄여 쓰고, 한글 폰트가 깨지지 않게 해줘.
+5. 완성 이미지를 파일로 보내줘.`;
+
+      document.getElementById('prompt2').textContent =
+`인스타그램 @${artistId} 의 ‘최근 게시물’ 말고 2026년 1월~12월 전체 게시물을 모두 확인해서 좋아요 상위 9개 목록(날짜·좋아요 수·바로가기 링크)을 1~9위로 정리해 줘.`;
+
+      document.getElementById('prompt3').textContent =
+`위 9개 게시물 링크 각각 뒤에 embed/captioned/ 를 붙인 공개 주소로 열어서 대표 사진 이미지를 가져와줘.
+(예: https://www.instagram.com/p/게시물코드/embed/captioned/)
+그 9장 사진과 좋아요 수로 3×3 베스트나인을 만들어서 파일로 보내줘.`;
+
+      document.getElementById('prompt4').textContent =
+`N위는 빼고 10위 게시물 사진으로 채워서 다시 보내줘.`;
+    }
+
+    myIdInput.addEventListener('input', updatePrompts);
+    artistIdInput.addEventListener('input', updatePrompts);
+    updatePrompts();
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      });
+    }
+
+    function copyPrompt(id, msg) {
+      copyText(document.getElementById(id).textContent, msg);
+    }
+  </script>
+</body>
+</html>
